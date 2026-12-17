@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>じっちゃま×GS 2026-12-16</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#02040a;--panel:#0c1420;--ink:#080e18;--wire:rgba(255,255,255,0.06);--text:#c8d8ec;--dim:#4a6080;
+--bright:#e8f2ff;--data:#00ccff;--gold:#f0c040;--gs:#9b87f5;--buy:#00e87a;--sell:#ff3d5a;--hold:#f0c040;
+--mono:'DM Mono',monospace;--sans:'Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--void);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;padding-bottom:40px}
+.hdr{background:var(--ink);border-bottom:1px solid var(--data);padding:18px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.h-t{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--gold)}
+.h-s{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:0.14em}
+.h-ts{font-family:var(--mono);font-size:12px;color:var(--data)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.reg{background:linear-gradient(135deg,#0c1420,#0a1830);border:1px solid var(--wire);border-radius:6px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.reg::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#00e87a}
+.reg-n{font-family:var(--mono);font-size:22px;font-weight:500;color:#00e87a;margin-bottom:12px}
+.reg-g{display:flex;gap:22px;flex-wrap:wrap}
+.rs .v{font-family:var(--mono);font-size:18px;font-weight:500;display:block}
+.rs .l{font-size:10px;color:var(--dim);font-family:var(--mono)}
+.card{background:var(--panel);border:1px solid var(--wire);border-radius:6px;margin-bottom:14px;overflow:hidden}
+.ct{padding:11px 16px;border-bottom:1px solid var(--wire);font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--dim);text-transform:uppercase}
+.cb{padding:14px 16px}
+.warn{padding:9px 12px;border-radius:5px;font-size:12px;margin-bottom:7px;background:rgba(240,192,64,0.05);border-left:3px solid var(--hold)}
+.warn.c{background:rgba(255,61,90,0.06);border-color:var(--sell)}
+.srow{display:grid;grid-template-columns:62px 1fr 56px 56px 60px 90px;gap:8px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--wire);font-size:12px}
+.srow.h{font-family:var(--mono);font-size:9px;color:var(--dim);text-transform:uppercase}
+.sym{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--data)}
+.num{font-family:var(--mono);font-weight:500;text-align:right}
+.vb{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px;text-align:center}
+.idxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.idx{background:var(--ink);border:1px solid var(--wire);border-radius:5px;padding:12px 14px}
+.idx-n{font-family:var(--mono);font-size:11px;color:var(--data);margin-bottom:4px}
+.idx-p{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--bright)}
+.idx-s{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.idx-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:2px;border:1px solid var(--wire);color:var(--dim)}
+.anl{font-size:13px;line-height:1.8;color:#cbd5e1;white-space:pre-line}
+.news{padding:11px 13px;border-radius:5px;background:var(--ink);border:1px solid var(--wire);margin-bottom:8px}
+.ni{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:2px;font-weight:700}
+.i-BULLISH{background:rgba(0,232,122,0.15);color:var(--buy)}.i-BEARISH{background:rgba(255,61,90,0.15);color:var(--sell)}.i-NEUTRAL{background:rgba(74,96,128,0.2);color:var(--dim)}
+.nh{font-size:12px;font-weight:600;margin:4px 0}.ns{font-size:11px;color:var(--dim)}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.ft{text-align:center;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:24px;line-height:1.8}
+</style></head><body>
+<div class="hdr"><div><div class="h-t">じっちゃま × GS</div><div class="h-s">MORNING SIGNAL</div></div>
+<div style="text-align:right"><div class="h-ts">2026年12月16日 23:11 JST</div><div class="h-s">毎朝自動更新</div></div></div>
+<div class="wrap">
+<div class="reg"><div class="reg-n">拡張局面</div><div class="reg-g">
+<div class="rs"><span class="v" style="color:#00e87a">0%</span><span class="l">景気後退確率</span></div>
+<div class="rs"><span class="v">フラット</span><span class="l">イールドカーブ</span></div>
+<div class="rs"><span class="v">利下げ</span><span class="l">FRB</span></div>
+<div class="rs"><span class="v">低位</span><span class="l">インフレ</span></div>
+<div class="rs"><span class="v" style="color:#f0c040">15.0</span><span class="l">VIX</span></div>
+</div></div>
+
+<div class="card"><div class="ct">統合スクリーニング (じっちゃま60% + GS40%)</div><div class="cb">
+<div class="srow h"><div>銘柄</div><div></div><div>じっちゃま</div><div>GS</div><div>統合</div><div>判定</div></div>
+<div class="srow"><div class="sym">NVDA</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">92</div><div class="num" style="color:var(--gs)">78</div>
+<div class="num" style="color:var(--data);font-size:14px">86</div>
+<div><span class="vb" style="background:#00e87a18;color:#00e87a;border:1px solid #00e87a40">▲▲ 強い買い</span></div></div><div class="srow"><div class="sym">AAPL</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">MSFT</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">GOOGL</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">AMZN</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">META</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">TSLA</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">JPM</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">V</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">MA</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">UNH</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">JNJ</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">XOM</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">AVGO</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div><div class="srow"><div class="sym">AMD</div>
+<div><span class="pos" style="font-family:var(--mono);font-size:11px">+0.4%</span> <span style="color:var(--dim);font-size:10px">$200</span></div>
+<div class="num" style="color:var(--gold)">59</div><div class="num" style="color:var(--gs)">23</div>
+<div class="num" style="color:var(--data);font-size:14px">45</div>
+<div><span class="vb" style="background:#f0c04018;color:#f0c040;border:1px solid #f0c04040">◆ 様子見</span></div></div>
+</div></div>
+<div class="card"><div class="ct">市況総括</div><div class="cb"><div class="anl">景気はGROWTH_BUT_SLOWING。FRB利下げは指数投資に追い風。</div></div></div>
+<div class="card"><div class="ct">指数投資タイミング判断</div><div class="cb"><div class="idxg">
+<div class="idx"><div class="idx-n">VTI 米国全株</div><div class="idx-p">285.00</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div><div class="idx"><div class="idx-n">QQQ NASDAQ100</div><div class="idx-p">505.00</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div><div class="idx"><div class="idx-n">S&P500</div><div class="idx-p">5,900</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div><div class="idx"><div class="idx-n">日経225</div><div class="idx-p">39,000</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div><div class="idx"><div class="idx-n">DAX(ドイツ)</div><div class="idx-p">19,800</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div><div class="idx"><div class="idx-n">SENSEX(インド)</div><div class="idx-p">81,000</div>
+<span class="pos" style="font-family:var(--mono);font-size:11px">+0.40%</span>
+<div class="idx-s"><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">シグナル</span><span style="font-family:var(--mono);font-size:13px;font-weight:600;color:#00e87a">今すぐ買い</span></div>
+<div class="idx-tags"><span class="tag">上昇</span><span class="tag">適正</span><span class="tag">ACCUMULATE</span></div></div>
+</div></div></div>
+
+<div class="card"><div class="ct">長期投資戦略レポート</div><div class="cb"><div class="anl">VTI/QQQ積立継続を推奨。</div></div></div>
+<div class="ft">じっちゃま × GS 朝のシグナル — 2026年12月16日 23:11 JST<br>データ: yfinance / FRED / CoinGecko ・ AI: Gemini<br>情報提供目的のみ。投資判断は自己責任で。</div>
+</div></body></html>
