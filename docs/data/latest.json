@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:25:24.488274",
+  "generated_at": "2026-12-19T22:22:19.651265",
   "macro_regime": {
     "regime": "EXPANSION",
     "recession_risk": "LOW",
@@ -139,9 +139,9 @@
     {
       "ticker": "GOOGL",
       "name": "Alphabet Inc.",
-      "jicchama": 62,
+      "jicchama": 64,
       "gs": 38,
-      "combined": 52.4,
+      "combined": 53.6,
       "verdict": "HOLD",
       "gs_bucket": "SELL",
       "price": 282.489990234375,
@@ -191,7 +191,7 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -2.5737030815883988,
+      "relative_strength": -2.5818798749779184,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
@@ -210,7 +210,7 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -6.506771648805422,
+      "relative_strength": -6.514948442194942,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
@@ -229,7 +229,7 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -3.2072760414282766,
+      "relative_strength": -3.215452834817796,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
@@ -248,15 +248,15 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -4.482111665389645,
+      "relative_strength": -3.6841785067873793,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
       "risks": [
         "❌ トレンド指標弱気"
       ],
-      "price": 59765.9609375,
-      "pct_1d": 2.985970562601792
+      "price": 60482.3515625,
+      "pct_1d": 1.1986599291010425
     },
     "^GDAXI": {
       "ticker": "^GDAXI",
@@ -267,7 +267,7 @@
       "signal": "ACCUMULATE",
       "signal_score": 24,
       "best_strategy": "DCA",
-      "relative_strength": 2.2424289781579936,
+      "relative_strength": 2.234252184768474,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
@@ -282,17 +282,17 @@
       "trend": "BULL",
       "momentum": "MODERATE",
       "signal": "ACCUMULATE",
-      "signal_score": 37,
+      "signal_score": 34,
       "best_strategy": "DCA",
-      "relative_strength": 14.52743345905375,
+      "relative_strength": 13.762207474009562,
       "reasons": [
         "✅ 全トレンド指標強気",
         "✅ 景気後退確率0%: 良好",
-        "✅ 相対強度+15%: 資金流入優勢"
+        "✅ 相対強度+14%: 資金流入優勢"
       ],
       "risks": [],
-      "price": 83586.546875,
-      "pct_1d": 0.05892762937074192
+      "price": 83654.3984375,
+      "pct_1d": 0.08117521902355485
     }
   }
 }
