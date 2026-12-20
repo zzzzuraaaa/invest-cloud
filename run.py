@@ -29,8 +29,9 @@ def main():
     screening = run_screening(data, mr)
     logger.info(f"景気:{mr.regime} 後退確率:{mr.recession_prob_pct:.0f}% 警告:{len(mr.warnings)}")
 
-    import sentiment
-    sent = sentiment.analyze(sentiment.collect(), data.get("price", {}))
+    import sentiment, pro_indicators
+    pro = pro_indicators.analyze(pro_indicators.collect())
+    sent = sentiment.analyze(sentiment.collect(), data.get("price", {}), pro)
     logger.info(f"センチメント 株:{sent['stock']['ja']}({sent['stock']['score']:+d}) BTC:{sent['btc']['ja']}({sent['btc']['score']:+d})")
 
     if use_ai and os.getenv("GEMINI_API_KEY"):

@@ -11,7 +11,7 @@ SENT_ICON = {"STRONG_BUY":"🟢🟢","BUY":"🟢","NEUTRAL":"🟡","WAIT":"⏳",
 
 
 def _sent_block(sent):
-    L = ["*━━ センチメント(逆張り) ━━*"]
+    L = ["*━━ センチメント・流動性 ━━*"]
     st, bt = sent["stock"], sent["btc"]
     L.append(f"*株:* {SENT_ICON.get(st['code'],'')} {st['ja']} (スコア{st['score']:+d})")
     for v in st["parts"].values():

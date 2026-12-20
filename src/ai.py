@@ -3,25 +3,57 @@ import os, json, logging
 from datetime import datetime
 logger = logging.getLogger(__name__)
 
-try:
-    import google.generativeai as genai
-    _KEY = os.getenv("GEMINI_API_KEY")
-    if _KEY: genai.configure(api_key=_KEY)
-except ImportError:
-    genai = None; _KEY = None
+import time
+import requests
+
+_KEY = os.getenv("GEMINI_API_KEY")
+_URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+# 上から順に試す。"-latest" はGoogleが新モデルに自動で差し替える別名なので、
+# モデルが引退しても止まらない。
+MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]
 
 SYS = """あなたはじっちゃま(広瀬隆雄)式とゴールドマン・サックス式の投資分析に精通したシニア投資ストラテジストです。
 EPS成長の加速とガイダンス方向を最重視(じっちゃま式)、GARP・ROE品質・アナリストリビジョンで定量評価(GS式)。
 長期投資家向けに、数値を引用しながら簡潔に、断定的に。リスクも必ず提示。日本語で。"""
 
 
+def _call(model, prompt, mx):
+    body = {"system_instruction": {"parts": [{"text": SYS}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            # 新しいモデルは考える分も出力枠を使うので多めに取る(無料枠内)
+            "generationConfig": {"maxOutputTokens": max(mx * 6, 4096)}}
+    r = requests.post(_URL.format(m=model), params={"key": _KEY}, json=body, timeout=120)
+    if r.status_code != 200:
+        try: msg = r.json().get("error", {}).get("message", r.text[:200])
+        except Exception: msg = r.text[:200]
+        raise RuntimeError(f"{r.status_code} {msg}")
+    cands = r.json().get("candidates") or []
+    parts = (cands[0].get("content") or {}).get("parts", []) if cands else []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+    if not text:
+        reason = cands[0].get("finishReason") if cands else "応答なし"
+        raise RuntimeError(f"空の応答 ({reason})")
+    return text
+
+
 def _gen(prompt, mx=800):
-    if not _KEY or not genai: return "[GEMINI_API_KEY未設定]"
-    try:
-        m = genai.GenerativeModel("gemini-1.5-flash", system_instruction=SYS,
-            generation_config={"temperature":0.4,"max_output_tokens":mx})
-        return m.generate_content(prompt).text.strip()
-    except Exception as ex: logger.warning(f"Gemini: {ex}"); return f"[AI分析エラー: {ex}]"
+    if not _KEY: return "[GEMINI_API_KEY未設定]"
+    errors = []
+    for model in MODELS:
+        for attempt in range(2):
+            try:
+                text = _call(model, prompt, mx)
+                logger.info(f"Gemini OK: {model}")
+                return text
+            except Exception as ex:
+                err = str(ex)
+                errors.append(f"{model}: {err}")
+                logger.warning(f"Gemini {model} 失敗: {err}")
+                if err.startswith("429") and attempt == 0:
+                    time.sleep(30)   # 無料枠の回数制限 → 少し待って再挑戦
+                    continue
+                break                # モデルが無い等 → 次のモデルへ
+    return "[AI分析エラー: " + " / ".join(errors)[:300] + "]"
 
 
 def market_overview(mr, price, top, sent=None):

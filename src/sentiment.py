@@ -134,13 +134,16 @@ def _verdict(total):
 
 
 # ═══════════ 総合判定 ═══════════
-def analyze(sent, price):
+def analyze(sent, price, pro=None):
+    pro = pro or {}
     cnn = sent.get("cnn") or {}
     # ── 株式センチメント ──
     parts = {
         "vix": judge_vix(sent.get("vix_hist") or []),
         "put_call": judge_put_call(cnn.get("put_call")),
         "fear_greed": judge_fear_greed(cnn.get("score")),
+        "rai": pro.get("rai"),
+        "net_liquidity": pro.get("net_liquidity"),
     }
     used = {k: v for k, v in parts.items() if v}
     total = sum(v["pts"] for v in used.values())
@@ -156,7 +159,8 @@ def analyze(sent, price):
     # ── BTC センチメント (Crypto F&G + トレンド) ──
     cr = sent.get("crypto") or {}
     b = price.get("BTC-USD", {})
-    bparts = {"crypto_fg": judge_fear_greed(cr.get("value"), 20, 40, 60, 80, "Crypto F&G")}
+    bparts = {"crypto_fg": judge_fear_greed(cr.get("value"), 20, 40, 60, 80, "Crypto F&G"),
+              "net_liquidity": pro.get("net_liquidity")}
     if b:
         if b.get("above_sma200") and b.get("pct_60d", 0) > 0:
             bparts["trend"] = {"pts": 1, "label": "上昇トレンド",
@@ -172,4 +176,5 @@ def analyze(sent, price):
     btc = {"code": bcode, "ja": bja, "score": btotal, "parts": bparts, "n_used": len(bused),
            "fg_value": cr.get("value"), "fg_label": cr.get("label"),
            "price": b.get("price"), "pct_1d": b.get("pct_1d")}
-    return {"stock": stock, "btc": btc}
+    return {"stock": stock, "btc": btc,
+            "rai_components": (pro.get("rai") or {}).get("components", {})}

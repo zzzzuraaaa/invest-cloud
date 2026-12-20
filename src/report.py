@@ -77,7 +77,7 @@ TMPL = """<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 </div></div>
 {% if warnings %}<div class="card"><div class="ct">⚠ 市場警告</div><div class="cb">
 {% for w in warnings %}<div class="warn {{'c' if '🚨' in w else ''}}">{{w}}</div>{% endfor %}</div></div>{% endif %}
-{% if sent %}<div class="card"><div class="ct">センチメント判定(逆張り)</div><div class="cb">
+{% if sent %}<div class="card"><div class="ct">センチメント・流動性判定</div><div class="cb">
 <div class="sg">{% for b in sent %}<div class="sb"><div class="sb-t">{{b.title}}</div>
 <div class="sb-v" style="color:{{b.c}}">{{b.ja}}</div><div class="sb-s">スコア {{b.score}}</div>
 {% for p in b.parts %}<div class="sp"><span class="sp-l" style="color:{{p.c}};border-color:{{p.c}}55">{{p.label}}</span>{{p.text}}</div>{% endfor %}
