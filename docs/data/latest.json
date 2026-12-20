@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:22:19.651265",
+  "generated_at": "2026-12-20T12:07:34.337480",
   "macro_regime": {
     "regime": "EXPANSION",
     "recession_risk": "LOW",
@@ -293,6 +293,77 @@
       "risks": [],
       "price": 83654.3984375,
       "pct_1d": 0.08117521902355485
+    },
+    "BTC-USD": {
+      "ticker": "BTC-USD",
+      "name": "Bitcoin",
+      "valuation": "VERY_CHEAP",
+      "trend": "BEAR",
+      "momentum": "MODERATE",
+      "signal": "ACCUMULATE",
+      "signal_score": 16,
+      "best_strategy": "DCA",
+      "relative_strength": -42.64567828658183,
+      "reasons": [
+        "🟢 200日-32%: 強い押し目",
+        "✅ 景気後退確率0%: 良好"
+      ],
+      "risks": [
+        "❌ トレンド指標弱気",
+        "⚠️ 相対弱度-43%: 資金流出"
+      ],
+      "price": 46493.41015625,
+      "pct_1d": -1.1763376442244122
+    }
+  },
+  "sentiment": {
+    "stock": {
+      "code": "NEUTRAL",
+      "ja": "中立",
+      "score": 1,
+      "parts": {
+        "vix": {
+          "pts": 0,
+          "label": "平常",
+          "text": "VIX 17.4。平常レンジ"
+        },
+        "put_call": {
+          "pts": 0,
+          "label": "中立",
+          "text": "プットコール 0.84: 中立"
+        },
+        "fear_greed": {
+          "pts": 1,
+          "label": "恐怖",
+          "text": "Fear & Greed 40: 恐怖 → 買い寄り"
+        }
+      },
+      "n_used": 3,
+      "fg_score": 40.4285714285714,
+      "put_call": 0.837147434027642,
+      "vix": 17.389999389648438
+    },
+    "btc": {
+      "code": "NEUTRAL",
+      "ja": "中立",
+      "score": 1,
+      "parts": {
+        "crypto_fg": {
+          "pts": 2,
+          "label": "極度の恐怖",
+          "text": "Crypto F&G 13: 極度の恐怖 → 逆張り買い"
+        },
+        "trend": {
+          "pts": -1,
+          "label": "下降トレンド",
+          "text": "BTCは200日線の下、60日-45% → 地合い弱い"
+        }
+      },
+      "n_used": 2,
+      "fg_value": 13,
+      "fg_label": "Extreme Fear",
+      "price": 46493.41015625,
+      "pct_1d": -1.1763376442244122
     }
   }
 }
