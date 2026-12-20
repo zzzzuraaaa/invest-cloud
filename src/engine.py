@@ -330,7 +330,7 @@ def score_index(ticker, name, p, mr, avg_pct60):
 
 
 STOCKS = ["AAPL","MSFT","NVDA","GOOGL","AMZN","META","TSLA","JPM","V","MA","UNH","JNJ","XOM","AVGO","AMD"]
-INDICES = {"VTI":"VTI 米国全株","QQQ":"QQQ NASDAQ100","^GSPC":"S&P500","^N225":"日経225","^GDAXI":"DAX(ドイツ)","^BSESN":"SENSEX(インド)"}
+INDICES = {"VTI":"VTI 米国全株","QQQ":"QQQ NASDAQ100","^GSPC":"S&P500","^N225":"日経225","^GDAXI":"DAX(ドイツ)","^BSESN":"SENSEX(インド)","BTC-USD":"Bitcoin"}
 
 
 def run_screening(data, mr):
@@ -348,7 +348,7 @@ def run_screening(data, mr):
             "gs_bucket":g["gs_bucket"],"price":price[sym].get("price",0),"pct_1d":price[sym].get("pct_1d",0)})
     combined.sort(key=lambda x: x["combined"], reverse=True)
 
-    idx_pcts = [price[s].get("pct_60d",0) for s in INDICES if s in price]
+    idx_pcts = [price[s].get("pct_60d",0) for s in INDICES if s in price and s != "BTC-USD"]
     avg60 = np.mean(idx_pcts) if idx_pcts else 0
     idx_signals = {}
     for s, n in INDICES.items():

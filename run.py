@@ -29,24 +29,28 @@ def main():
     screening = run_screening(data, mr)
     logger.info(f"景気:{mr.regime} 後退確率:{mr.recession_prob_pct:.0f}% 警告:{len(mr.warnings)}")
 
+    import sentiment
+    sent = sentiment.analyze(sentiment.collect(), data.get("price", {}))
+    logger.info(f"センチメント 株:{sent['stock']['ja']}({sent['stock']['score']:+d}) BTC:{sent['btc']['ja']}({sent['btc']['score']:+d})")
+
     if use_ai and os.getenv("GEMINI_API_KEY"):
         from ai import run_all
-        ai = run_all(data, mr, screening)
+        ai = run_all(data, mr, screening, sent)
     else:
         ai = {"market_overview":_rule_overview(mr, screening),
               "strategy_report":_rule_strategy(mr), "news_analysis":[]}
 
     from report import build_and_write
-    build_and_write(data, mr, screening, ai, "docs/index.html")
+    build_and_write(data, mr, screening, ai, "docs/index.html", sent)
     logger.info("レポート生成: docs/index.html")
 
     # JSONも保存 (履歴/デバッグ用)
-    _save_json(mr, screening)
+    _save_json(mr, screening, sent)
 
     # Telegram配信
     from telegram_send import build_message, send
     pages_url = os.getenv("PAGES_URL", "")
-    msg = build_message(mr, screening, ai, pages_url)
+    msg = build_message(mr, screening, ai, pages_url, sent)
     send(msg)
 
     print("\n" + "="*50)
@@ -56,10 +60,10 @@ def main():
     print("="*50)
 
 
-def _save_json(mr, screening):
+def _save_json(mr, screening, sent):
     def rd(o): return {k:getattr(o,k) for k in vars(o)}
     out = {"generated_at":datetime.now().isoformat(),"macro_regime":rd(mr),
-        "combined_ranking":screening["combined_ranking"],"index_signals":screening["index_signals"]}
+        "combined_ranking":screening["combined_ranking"],"index_signals":screening["index_signals"],"sentiment":sent}
     Path("docs/data").mkdir(exist_ok=True)
     json.dump(out, open("docs/data/latest.json","w",encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
 

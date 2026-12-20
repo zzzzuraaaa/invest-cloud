@@ -7,7 +7,23 @@ SIGNAL_JA = {"BUY_NOW":"🟢今すぐ買い","ACCUMULATE":"🟢積立","HOLD":"�
 REGIME_JA = {"EXPANSION":"拡張局面","GROWTH_BUT_SLOWING":"成長減速","SLOWDOWN":"減速局面","CONTRACTION":"収縮局面","SEVERE_CONTRACTION":"深刻な収縮"}
 
 
-def build_message(mr, screening, ai, pages_url=""):
+SENT_ICON = {"STRONG_BUY":"🟢🟢","BUY":"🟢","NEUTRAL":"🟡","WAIT":"⏳","CAUTION":"🟠","STRONG_CAUTION":"🔴"}
+
+
+def _sent_block(sent):
+    L = ["*━━ センチメント(逆張り) ━━*"]
+    st, bt = sent["stock"], sent["btc"]
+    L.append(f"*株:* {SENT_ICON.get(st['code'],'')} {st['ja']} (スコア{st['score']:+d})")
+    for v in st["parts"].values():
+        if v: L.append(f"  ・{v['text']}")
+    L.append(f"*BTC:* {SENT_ICON.get(bt['code'],'')} {bt['ja']} (スコア{bt['score']:+d})")
+    for v in bt["parts"].values():
+        if v: L.append(f"  ・{v['text']}")
+    L.append("")
+    return L
+
+
+def build_message(mr, screening, ai, pages_url="", sent=None):
     combined = screening["combined_ranking"]
     idx = screening["index_signals"]
     L = []
@@ -20,6 +36,8 @@ def build_message(mr, screening, ai, pages_url=""):
     if mr.warnings:
         L.append(f"⚠️ {mr.warnings[0]}")
     L.append("")
+    if sent:
+        L.extend(_sent_block(sent))
     # 個別株トップ5
     L.append("*━━ 注目銘柄 TOP5 ━━*")
     for r in combined[:5]:

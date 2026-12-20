@@ -24,7 +24,7 @@ def _gen(prompt, mx=800):
     except Exception as ex: logger.warning(f"Gemini: {ex}"); return f"[AI分析エラー: {ex}]"
 
 
-def market_overview(mr, price, top):
+def market_overview(mr, price, top, sent=None):
     sp = price.get("^GSPC", {}); nk = price.get("^N225", {}); vix = price.get("^VIX", {}); btc = price.get("BTC-USD", {})
     ts = "\n".join(f"- {r['ticker']}: {r['verdict']} 統合{r['combined']:.0f}" for r in top[:6])
     p = f"""本日({datetime.now():%Y年%m月%d日})の投資環境を400字以内で総括。
@@ -32,6 +32,7 @@ def market_overview(mr, price, top):
 Fed:{mr.fed_stance} インフレ:{mr.inflation_regime} 警告:{'; '.join(mr.warnings) or 'なし'}
 S&P500:{sp.get('price','N/A')}({sp.get('pct_1d',0):.1f}%) 日経:{nk.get('price','N/A')} VIX:{vix.get('price','N/A')} BTC:${btc.get('price',0):,.0f}
 上位:{ts}
+センチメント(逆張り): 株={_sent_line(sent, "stock")} / BTC={_sent_line(sent, "btc")}
 構成: 1.景気サイクル位置と環境 2.注意すべきリスク1つ 3.長期投資家への今週のポイント"""
     return _gen(p, 1000)
 
@@ -59,9 +60,15 @@ JSONのみ。マークダウン記号なし。"""
     except Exception: return []
 
 
-def run_all(data, mr, screening):
+def _sent_line(sent, key):
+    if not sent: return "不明"
+    x = sent[key]
+    return f"{x['ja']}({x['score']:+d}) " + " / ".join(v["text"] for v in x["parts"].values() if v)
+
+
+def run_all(data, mr, screening, sent=None):
     logger.info("AI分析開始...")
     combined = screening["combined_ranking"]
-    return {"market_overview":market_overview(mr, data["price"], combined),
+    return {"market_overview":market_overview(mr, data["price"], combined, sent),
         "strategy_report":strategy(mr, combined, screening["index_signals"]),
         "news_analysis":news_impact(data.get("news", []))}

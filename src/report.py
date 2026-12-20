@@ -55,6 +55,14 @@ TMPL = """<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 .i-BULLISH{background:rgba(0,232,122,0.15);color:var(--buy)}.i-BEARISH{background:rgba(255,61,90,0.15);color:var(--sell)}.i-NEUTRAL{background:rgba(74,96,128,0.2);color:var(--dim)}
 .nh{font-size:12px;font-weight:600;margin:4px 0}.ns{font-size:11px;color:var(--dim)}
 .pos{color:var(--buy)}.neg{color:var(--sell)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sb{background:var(--ink);border:1px solid var(--wire);border-radius:5px;padding:13px 14px}
+.sb-t{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:0.1em}
+.sb-v{font-family:var(--mono);font-size:19px;font-weight:500;margin:4px 0 2px}
+.sb-s{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:8px}
+.sp{font-size:12px;line-height:1.55;padding:5px 0;border-top:1px solid var(--wire)}
+.sp-l{font-family:var(--mono);font-size:9px;padding:1px 6px;border:1px solid;border-radius:2px;margin-right:7px;white-space:nowrap}
+.sn{font-size:10px;color:var(--dim);margin-top:10px;font-family:var(--mono)}
 .ft{text-align:center;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:24px;line-height:1.8}
 </style></head><body>
 <div class="hdr"><div><div class="h-t">じっちゃま × GS</div><div class="h-s">MORNING SIGNAL</div></div>
@@ -69,6 +77,12 @@ TMPL = """<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 </div></div>
 {% if warnings %}<div class="card"><div class="ct">⚠ 市場警告</div><div class="cb">
 {% for w in warnings %}<div class="warn {{'c' if '🚨' in w else ''}}">{{w}}</div>{% endfor %}</div></div>{% endif %}
+{% if sent %}<div class="card"><div class="ct">センチメント判定(逆張り)</div><div class="cb">
+<div class="sg">{% for b in sent %}<div class="sb"><div class="sb-t">{{b.title}}</div>
+<div class="sb-v" style="color:{{b.c}}">{{b.ja}}</div><div class="sb-s">スコア {{b.score}}</div>
+{% for p in b.parts %}<div class="sp"><span class="sp-l" style="color:{{p.c}};border-color:{{p.c}}55">{{p.label}}</span>{{p.text}}</div>{% endfor %}
+</div>{% endfor %}</div>
+<div class="sn">プラス=恐怖が強い(逆張りの買い場) / マイナス=楽観が強い(過熱警戒)</div></div></div>{% endif %}
 <div class="card"><div class="ct">統合スクリーニング (じっちゃま60% + GS40%)</div><div class="cb">
 <div class="srow h"><div>銘柄</div><div></div><div>じっちゃま</div><div>GS</div><div>統合</div><div>判定</div></div>
 {% for s in stocks %}<div class="srow"><div class="sym">{{s.tk}}</div>
@@ -92,12 +106,27 @@ TMPL = """<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 </div></body></html>"""
 
 
+SENT_C = {"STRONG_BUY":"#00e87a","BUY":"#4deba0","NEUTRAL":"#f0c040","WAIT":"#00ccff","CAUTION":"#ff9040","STRONG_CAUTION":"#ff3d5a"}
+
+
+def _sent_ctx(sent):
+    if not sent: return None
+    out = []
+    for key, title in (("stock","株式"),("btc","ビットコイン")):
+        x = sent[key]
+        out.append({"title":title,"ja":x["ja"],"c":SENT_C.get(x["code"],"#4a6080"),"score":f"{x['score']:+d}",
+                    "parts":[{"label":v["label"],"text":v["text"],
+                              "c":"#00e87a" if v["pts"]>0 else "#ff3d5a" if v["pts"]<0 else "#4a6080"}
+                             for v in x["parts"].values() if v]})
+    return out
+
+
 def fmt(v, d=2):
     if v is None: return "N/A"
     return f"{v:,.0f}" if v > 1000 else f"{v:,.{d}f}"
 
 
-def build_and_write(data, mr, screening, ai, path="docs/index.html"):
+def build_and_write(data, mr, screening, ai, path="docs/index.html", sent=None):
     price = data.get("price", {})
     rc = REG.get(mr.regime, {"ja":mr.regime,"c":"#4a6080"})
     rec_c = "#ff3d5a" if mr.recession_risk in ("HIGH","CRITICAL") else "#f0c040" if mr.recession_risk == "MODERATE" else "#00e87a"
@@ -116,7 +145,8 @@ def build_and_write(data, mr, screening, ai, path="docs/index.html"):
         "fed":ja.get(mr.fed_stance,mr.fed_stance),"infl":ja.get(mr.inflation_regime,mr.inflation_regime),
         "vix":f"{vix:.1f}","vix_c":"#ff3d5a" if vix>25 else "#00e87a" if vix<15 else "#f0c040",
         "warnings":mr.warnings,"stocks":stocks,"indices":indices,"news":ai.get("news_analysis",[]),
-        "market_overview":ai.get("market_overview",""),"strategy_report":ai.get("strategy_report","")}
+        "market_overview":ai.get("market_overview",""),"strategy_report":ai.get("strategy_report",""),
+        "sent":_sent_ctx(sent)}
     html = Template(TMPL).render(**ctx)
     open(path, "w", encoding="utf-8").write(html)
     return path
