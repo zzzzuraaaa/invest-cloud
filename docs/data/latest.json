@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:35:00.531015",
+  "generated_at": "2026-12-21T22:33:02.167254",
   "macro_regime": {
     "regime": "EXPANSION",
     "recession_risk": "LOW",
@@ -18,24 +18,24 @@
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc.",
-      "jicchama": 94,
-      "gs": 61,
-      "combined": 80.8,
+      "jicchama": 92,
+      "gs": 65,
+      "combined": 81.2,
       "verdict": "STRONG_BUY",
       "gs_bucket": "NEUTRAL",
-      "price": 391.04998779296875,
-      "pct_1d": 0.5140727574227011
+      "price": 399.7900085449219,
+      "pct_1d": 2.2350136874522253
     },
     {
       "ticker": "MSFT",
       "name": "Microsoft Corporation",
-      "jicchama": 92,
-      "gs": 51,
-      "combined": 75.6,
+      "jicchama": 94,
+      "gs": 54,
+      "combined": 78.0,
       "verdict": "STRONG_BUY",
       "gs_bucket": "NEUTRAL",
-      "price": 452.1499938964844,
-      "pct_1d": 2.9485385540810816
+      "price": 458.760009765625,
+      "pct_1d": 1.4619077647613388
     },
     {
       "ticker": "AMD",
@@ -45,41 +45,41 @@
       "combined": 72.8,
       "verdict": "STRONG_BUY",
       "gs_bucket": "SELL",
-      "price": 512.8400268554688,
-      "pct_1d": 1.1159813599559198
-    },
-    {
-      "ticker": "V",
-      "name": "Visa Inc.",
-      "jicchama": 87,
-      "gs": 51,
-      "combined": 72.6,
-      "verdict": "STRONG_BUY",
-      "gs_bucket": "NEUTRAL",
-      "price": 428.2099914550781,
-      "pct_1d": 1.0787405931031113
+      "price": 504.94000244140625,
+      "pct_1d": -1.5404461431184124
     },
     {
       "ticker": "META",
       "name": "Meta Platforms, Inc.",
       "jicchama": 87,
-      "gs": 45,
-      "combined": 70.2,
+      "gs": 49,
+      "combined": 71.8,
       "verdict": "STRONG_BUY",
       "gs_bucket": "SELL",
-      "price": 712.4600219726562,
-      "pct_1d": 1.2304680775633958
+      "price": 722.489990234375,
+      "pct_1d": 1.4077938343751262
+    },
+    {
+      "ticker": "V",
+      "name": "Visa Inc.",
+      "jicchama": 85,
+      "gs": 51,
+      "combined": 71.4,
+      "verdict": "STRONG_BUY",
+      "gs_bucket": "NEUTRAL",
+      "price": 432.70001220703125,
+      "pct_1d": 1.048555811763241
     },
     {
       "ticker": "MA",
       "name": "Mastercard Incorporated",
-      "jicchama": 87,
-      "gs": 44,
-      "combined": 69.8,
+      "jicchama": 85,
+      "gs": 48,
+      "combined": 70.2,
       "verdict": "STRONG_BUY",
       "gs_bucket": "SELL",
-      "price": 654.7999877929688,
-      "pct_1d": 1.3983257179194242
+      "price": 658.989990234375,
+      "pct_1d": 0.6398904275378481
     },
     {
       "ticker": "NVDA",
@@ -89,30 +89,30 @@
       "combined": 68.8,
       "verdict": "BUY",
       "gs_bucket": "NEUTRAL",
-      "price": 141.22000122070312,
-      "pct_1d": 2.5041713299357227
+      "price": 141.44000244140625,
+      "pct_1d": 0.15578616258422606
     },
     {
       "ticker": "AMZN",
       "name": "Amazon.com, Inc.",
-      "jicchama": 75,
+      "jicchama": 71,
       "gs": 45,
-      "combined": 63.0,
+      "combined": 60.6,
       "verdict": "BUY",
       "gs_bucket": "SELL",
-      "price": 264.3800048828125,
-      "pct_1d": 1.9080339000037805
+      "price": 269.6199951171875,
+      "pct_1d": 1.9819918819873106
     },
     {
       "ticker": "AAPL",
       "name": "Apple Inc.",
-      "jicchama": 80,
+      "jicchama": 78,
       "gs": 30,
-      "combined": 60.0,
-      "verdict": "STRONG_BUY",
+      "combined": 58.8,
+      "verdict": "BUY",
       "gs_bucket": "CONVICTION_SELL",
-      "price": 337.760009765625,
-      "pct_1d": 2.7469347116203524
+      "price": 342.010009765625,
+      "pct_1d": 1.2582898736144488
     },
     {
       "ticker": "UNH",
@@ -122,63 +122,63 @@
       "combined": 56.2,
       "verdict": "BUY",
       "gs_bucket": "CONVICTION_SELL",
-      "price": 347.2799987792969,
-      "pct_1d": -0.5384364941844355
+      "price": 348.7300109863281,
+      "pct_1d": 0.41753403942872414
     },
     {
       "ticker": "XOM",
       "name": "ExxonMobil Holdings Corporation",
-      "jicchama": 67,
+      "jicchama": 65,
       "gs": 36,
-      "combined": 54.6,
+      "combined": 53.4,
       "verdict": "BUY",
       "gs_bucket": "SELL",
-      "price": 154.30999755859375,
-      "pct_1d": 2.784248677700396
+      "price": 155.89999389648438,
+      "pct_1d": 1.0303910070939448
     },
     {
       "ticker": "GOOGL",
       "name": "Alphabet Inc.",
-      "jicchama": 64,
+      "jicchama": 60,
       "gs": 38,
-      "combined": 53.6,
+      "combined": 51.2,
       "verdict": "HOLD",
       "gs_bucket": "SELL",
-      "price": 282.489990234375,
-      "pct_1d": 0.9181111329519487
+      "price": 290.1600036621094,
+      "pct_1d": 2.7151452061613846
     },
     {
       "ticker": "JPM",
       "name": "JPMorgan Chase & Co.",
-      "jicchama": 59,
+      "jicchama": 57,
       "gs": 38,
-      "combined": 50.6,
+      "combined": 49.4,
       "verdict": "HOLD",
       "gs_bucket": "SELL",
-      "price": 304.2300109863281,
-      "pct_1d": 1.106685662143736
-    },
-    {
-      "ticker": "JNJ",
-      "name": "Johnson & Johnson",
-      "jicchama": 61,
-      "gs": 28,
-      "combined": 47.8,
-      "verdict": "HOLD",
-      "gs_bucket": "CONVICTION_SELL",
-      "price": 254.11000061035156,
-      "pct_1d": 0.47050547604834403
+      "price": 305.92999267578125,
+      "pct_1d": 0.5587817204297796
     },
     {
       "ticker": "TSLA",
       "name": "Tesla, Inc.",
-      "jicchama": 60,
-      "gs": 16,
-      "combined": 42.4,
+      "jicchama": 62,
+      "gs": 19,
+      "combined": 44.8,
       "verdict": "HOLD",
       "gs_bucket": "CONVICTION_SELL",
-      "price": 393.3299865722656,
-      "pct_1d": 4.600693521561983
+      "price": 391.5400085449219,
+      "pct_1d": -0.4550830316658039
+    },
+    {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "jicchama": 56,
+      "gs": 26,
+      "combined": 44.0,
+      "verdict": "HOLD",
+      "gs_bucket": "CONVICTION_SELL",
+      "price": 254.42999267578125,
+      "pct_1d": 0.12592659268075845
     }
   ],
   "index_signals": {
@@ -186,39 +186,35 @@
       "ticker": "VTI",
       "name": "VTI 米国全株",
       "valuation": "FAIR",
-      "trend": "BEAR",
+      "trend": "NEUTRAL",
       "momentum": "MODERATE",
-      "signal": "HOLD",
-      "signal_score": 7,
+      "signal": "ACCUMULATE",
+      "signal_score": 24,
       "best_strategy": "DCA",
-      "relative_strength": -2.5818798749779184,
+      "relative_strength": -2.660802667189979,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
-      "risks": [
-        "❌ トレンド指標弱気"
-      ],
-      "price": 359.79998779296875,
-      "pct_1d": 1.4349740521857335
+      "risks": [],
+      "price": 361.9100036621094,
+      "pct_1d": 0.5864413398353863
     },
     "QQQ": {
       "ticker": "QQQ",
       "name": "QQQ NASDAQ100",
       "valuation": "FAIR",
-      "trend": "BEAR",
+      "trend": "NEUTRAL",
       "momentum": "MODERATE",
-      "signal": "HOLD",
-      "signal_score": 7,
+      "signal": "ACCUMULATE",
+      "signal_score": 24,
       "best_strategy": "DCA",
-      "relative_strength": -6.514948442194942,
+      "relative_strength": -7.131977960083538,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
-      "risks": [
-        "❌ トレンド指標弱気"
-      ],
-      "price": 677.9000244140625,
-      "pct_1d": 1.5747927800749961
+      "risks": [],
+      "price": 677.989990234375,
+      "pct_1d": 0.013271251965263353
     },
     "^GSPC": {
       "ticker": "^GSPC",
@@ -229,15 +225,15 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -3.215452834817796,
+      "relative_strength": -3.2898902499965885,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
       "risks": [
         "❌ トレンド指標弱気"
       ],
-      "price": 7301.330078125,
-      "pct_1d": 1.4552702532805384
+      "price": 7349.16015625,
+      "pct_1d": 0.6550871911447986
     },
     "^N225": {
       "ticker": "^N225",
@@ -248,7 +244,7 @@
       "signal": "HOLD",
       "signal_score": 7,
       "best_strategy": "DCA",
-      "relative_strength": -3.6841785067873793,
+      "relative_strength": -3.89555196682623,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
@@ -262,18 +258,18 @@
       "ticker": "^GDAXI",
       "name": "DAX(ドイツ)",
       "valuation": "FAIR",
-      "trend": "NEUTRAL",
+      "trend": "BULL",
       "momentum": "MODERATE",
       "signal": "ACCUMULATE",
-      "signal_score": 24,
+      "signal_score": 30,
       "best_strategy": "DCA",
-      "relative_strength": 2.234252184768474,
+      "relative_strength": 3.4273888301256186,
       "reasons": [
         "✅ 景気後退確率0%: 良好"
       ],
       "risks": [],
-      "price": 25464.880859375,
-      "pct_1d": 1.1494150324817376
+      "price": 25786.970703125,
+      "pct_1d": 1.2648393900944521
     },
     "^BSESN": {
       "ticker": "^BSESN",
@@ -284,7 +280,7 @@
       "signal": "ACCUMULATE",
       "signal_score": 34,
       "best_strategy": "DCA",
-      "relative_strength": 13.762207474009562,
+      "relative_strength": 13.550834013970713,
       "reasons": [
         "✅ 全トレンド指標強気",
         "✅ 景気後退確率0%: 良好",
@@ -303,34 +299,34 @@
       "signal": "ACCUMULATE",
       "signal_score": 16,
       "best_strategy": "DCA",
-      "relative_strength": -43.28614692516496,
+      "relative_strength": -42.89599846756222,
       "reasons": [
-        "🟢 200日-33%: 強い押し目",
+        "🟢 200日-35%: 強い押し目",
         "✅ 景気後退確率0%: 良好"
       ],
       "risks": [
         "❌ トレンド指標弱気",
         "⚠️ 相対弱度-43%: 資金流出"
       ],
-      "price": 45955.33984375,
-      "pct_1d": -2.3200283029105595
+      "price": 44967.48046875,
+      "pct_1d": -3.100541918279598
     }
   },
   "sentiment": {
     "stock": {
-      "code": "BUY",
-      "ja": "買い寄り",
-      "score": 2,
+      "code": "NEUTRAL",
+      "ja": "中立",
+      "score": 1,
       "parts": {
         "vix": {
           "pts": 0,
           "label": "平常",
-          "text": "VIX 17.4。平常レンジ"
+          "text": "VIX 17.0。平常レンジ"
         },
         "put_call": {
           "pts": 0,
           "label": "中立",
-          "text": "プットコール 0.84: 中立"
+          "text": "プットコール 0.80: 中立"
         },
         "fear_greed": {
           "pts": 1,
@@ -338,28 +334,28 @@
           "text": "Fear & Greed 40: 恐怖 → 買い寄り"
         },
         "rai": {
-          "pts": 1,
-          "label": "リスク回避",
-          "text": "GSリスク選好(近似) -1.09(2週間で+0.38): 悲観が強い → 買い寄り(弱い:新興国/先進国・豪ドル/円)",
-          "value": -1.0903403187533156,
-          "chg2w": 0.382984208982438,
+          "pts": 0,
+          "label": "中立",
+          "text": "GSリスク選好(近似) -0.95(2週間で+0.52): リスク選好は平常(弱い:新興国/先進国・豪ドル/円)",
+          "value": -0.9523619782237026,
+          "chg2w": 0.5209632937771566,
           "components": {
-            "小型株/大型株": 0.14183050675889272,
-            "新興国/先進国": -1.9784648303313879,
-            "豪ドル/円": -1.7799208933406978,
-            "景気敏感/生活必需": -0.0909547925409497,
-            "ハイイールド債/国債": -1.7109612973466113,
-            "銅/金": -0.33224725827603857,
-            "株/長期債": -1.408281166729761,
-            "VIX(反転)": 0.3204733470105492
+            "小型株/大型株": 0.08244888458982998,
+            "新興国/先進国": -2.0045862418724085,
+            "豪ドル/円": -1.684560661590703,
+            "景気敏感/生活必需": 0.10949886928105126,
+            "ハイイールド債/国債": -1.5044210313459314,
+            "銅/金": -0.1650081727074706,
+            "株/長期債": -1.2696665287163258,
+            "VIX(反転)": 0.4047051982361452
           }
         },
         "net_liquidity": null
       },
       "n_used": 4,
-      "fg_score": 40.4285714285714,
-      "put_call": 0.837147434027642,
-      "vix": 17.389999389648438
+      "fg_score": 40.1428571428571,
+      "put_call": 0.804228060502511,
+      "vix": 17.0
     },
     "btc": {
       "code": "NEUTRAL",
@@ -369,7 +365,7 @@
         "crypto_fg": {
           "pts": 2,
           "label": "極度の恐怖",
-          "text": "Crypto F&G 13: 極度の恐怖 → 逆張り買い"
+          "text": "Crypto F&G 14: 極度の恐怖 → 逆張り買い"
         },
         "net_liquidity": null,
         "trend": {
@@ -379,20 +375,20 @@
         }
       },
       "n_used": 2,
-      "fg_value": 13,
+      "fg_value": 14,
       "fg_label": "Extreme Fear",
-      "price": 45955.33984375,
-      "pct_1d": -2.3200283029105595
+      "price": 44967.48046875,
+      "pct_1d": -3.100541918279598
     },
     "rai_components": {
-      "小型株/大型株": 0.14183050675889272,
-      "新興国/先進国": -1.9784648303313879,
-      "豪ドル/円": -1.7799208933406978,
-      "景気敏感/生活必需": -0.0909547925409497,
-      "ハイイールド債/国債": -1.7109612973466113,
-      "銅/金": -0.33224725827603857,
-      "株/長期債": -1.408281166729761,
-      "VIX(反転)": 0.3204733470105492
+      "小型株/大型株": 0.08244888458982998,
+      "新興国/先進国": -2.0045862418724085,
+      "豪ドル/円": -1.684560661590703,
+      "景気敏感/生活必需": 0.10949886928105126,
+      "ハイイールド債/国債": -1.5044210313459314,
+      "銅/金": -0.1650081727074706,
+      "株/長期債": -1.2696665287163258,
+      "VIX(反転)": 0.4047051982361452
     }
   }
 }
